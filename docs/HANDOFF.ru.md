@@ -1,6 +1,8 @@
 # Продолжение работы в новом чате
 
-Обновлено 2026-10-02 после CI checkpoint PDW. Локальные проверки и Linux CI #85 успешны.
+Обновлено 2026-12-01: тесты больше не идут через GitHub Actions, проверки Windows и Linux —
+на ПК владельца ([порядок](DEVELOPMENT_WORKFLOW.ru.md#implementation-checks)). Последний срез —
+PDW 2026-10-02: локальные проверки и Linux CI #85 успешны.
 Прочитать [порядок работы](DEVELOPMENT_WORKFLOW.ru.md) и [AGENTS.md](../AGENTS.md),
 затем проверить Git. Поиск — [карта кода](CODE_MAP.ru.md),
 [каталог систем](README.ru.md) и [карта генераторов](../tools/README.ru.md).
@@ -15,7 +17,8 @@
 | Оригинал / upstream, только чтение | `pWn3d1337/Techguns2` |
 | Платформа | Minecraft 26.2 / NeoForge 26.2.0.81 / Java 25 |
 | Последний source, подтверждённый Linux | `71ab97670725551ec84f402506da5f484eb88eb7` — PDW |
-| Linux CI PDW | [Linux CI #85](https://github.com/PozziTiv4ik/Techguns2/actions/runs/36993942213), success |
+| Linux CI PDW | [Linux CI #85](https://github.com/PozziTiv4ik/Techguns2/actions/runs/36993942213), success (последний запуск GitHub Actions) |
+| Linux на ПК | 2026-12-01, `tools/linux.ps1` в WSL `Ubuntu-24.04`, код PDW без изменений: [протокол](VERIFICATION.ru.md#local-checks-2026-12-01) |
 
 PDW: 40 зарядов/R 40 тиков, автоматический темп 1, один Advanced-снаряд,
 PROJECTILE 5→3 на 18–25 блоках, пробитие 1 и TTL 20. Восстановлены
@@ -44,7 +47,9 @@ Python выполнен четырьмя независимыми группам
 (2427 + 52 + 17 + 6 + 6). Все 15 шагов успешны; завершение —
 2026-10-02T12:30:26+02:00 (Europe/Zurich), `2026-10-02T10:30:26+00:00`.
 
-После этого source меняется только документация с `[skip ci]`.
+После этого source до 2026-12-01 менялась только документация. 2026-12-01 workflow `verify.yml` удалён, добавлен `tools/linux.ps1`; Linux-прогон на ПК прошёл (459 Python,
+сборка и 269 JUnit, 52 + 17 + 6 + 6 GameTests). Основной сервер (2427) в WSL не помещается
+в память и проверяется в наборе Windows. Код мода не менялся.
 Незавершённых действий и известных красных проверок этого серверного среза нет.
 Текущий HEAD получать из Git; прошедшие проверки без новых изменений не повторять.
 

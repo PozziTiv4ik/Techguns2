@@ -8,7 +8,7 @@
 | Что нужно узнать | Где читать |
 |---|---|
 | Подтверждённый код, незавершённая работа, следующая задача | [HANDOFF.ru.md](HANDOFF.ru.md) |
-| Проверки, коммиты и CI | [DEVELOPMENT_WORKFLOW.ru.md](DEVELOPMENT_WORKFLOW.ru.md) |
+| Проверки Windows и Linux, коммиты | [DEVELOPMENT_WORKFLOW.ru.md](DEVELOPMENT_WORKFLOW.ru.md) |
 | Готовность систем и ограничения | [STATUS.ru.md](STATUS.ru.md) |
 | Полная цель и критерии этапов | [PORTING_PLAN.ru.md](PORTING_PLAN.ru.md) |
 | Результаты конкретного прогона | [VERIFICATION.ru.md](VERIFICATION.ru.md) — история; актуальный прогон указан в handoff |

@@ -8,7 +8,8 @@
   Git and the relevant source files; do not rely on access to an earlier chat.
 - "Продолжай" authorizes the next coherent porting milestone from the handoff,
   including implementation, necessary downloads/build tools, local headless tests,
-  fixes, commits, pushes to the existing fork and verification of GitHub CI.
+  fixes, the local Windows and Linux verification runs, commits and pushes to
+  the existing fork.
   Continue through those steps without asking the user to choose routine details.
   An explicit narrower request takes precedence; a status question alone is not
   authorization to start a new milestone.
@@ -37,6 +38,9 @@
   control of the user's desktop. Do not open, activate or manipulate application windows.
 - Do not launch interactive Minecraft clients (`runClient`) on this machine.
   Use source inspection, shell commands, builds, headless GameTests and GitHub APIs.
+- Never run tests on GitHub Actions (the owner's decision of 2026-12-01: every Windows and Linux
+  test runs on his PC). The workflow files are deleted and the workflows on GitHub are disabled:
+  do not enable, dispatch or wait for them.
 - Preserve the original Techguns license and attribution. Do not publish mod releases
   or binary downloads without the original authors' permission.
 - The target is Minecraft 26.2 / NeoForge. Other platforms are planned candidates,
@@ -51,11 +55,12 @@
   branch. The writable fork is `PozziTiv4ik/Techguns2` (`origin`); `upstream` is
   reference-only. Explicitly pass `--repo PozziTiv4ik/Techguns2` to `gh` commands
   that accept it. Scope `gh api` paths/filters to the same repository.
-- A normal implementation milestone has two meaningful commits and two pushes:
-  tested source/content/docs first, then a documentation-only CI checkpoint with
-  `[skip ci]`. Verify CI against the exact source commit before recording success.
-  This is a workflow, not a quota: fixes can need more commits; documentation-only
-  tasks can need fewer. Never create empty commits or skip failures to reach two.
+- A milestone is verified on this PC: the Windows set natively and `tools/linux.ps1`
+  (WSL `Ubuntu-24.04`) for Linux, both on the exact source that is committed; the
+  main `runGameTestServer` runs only in the Windows set (it outgrows WSL's 6 GB). Record
+  what ran, where, when and the results in the docs instead of a CI link; then make one
+  meaningful commit and one push. Fixes can need more commits; never create empty
+  commits or skip failures. A code/resource/build change after the runs needs new runs.
 - Follow the workflow's checks for code/content changes. For documentation-only
   work, validate links, commands, consistency and the diff; do not rerun Minecraft
   just to repeat unchanged results. Do not call an old passing run a new test run.
@@ -67,8 +72,8 @@
 
 - Write in Russian, plainly and briefly. Start with the next concrete action;
   report meaningful progress during longer work.
-- The final report states what became usable, what actually passed, the CI link
-  when applicable, actual commits/pushes in this turn, material remaining limits
+- The final report states what became usable, what actually passed (Windows and
+  Linux runs, with the commit), actual commits/pushes in this turn, material remaining limits
   and the next milestone. Do not promise a percentage based on test/file counts.
 - Do not create other chats, change the selected model, spawn subagents or install
   plugins just to continue the port. These rules work with the user's selected model.

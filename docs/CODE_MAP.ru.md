@@ -135,7 +135,7 @@ CastleOreProtectionMixin защищает исходные клетки Castle �
 | Условные рецепты | [chemistry-packs/](../tests/chemistry-packs/) и задача runChemistryTestServer — фильтр `techguns:chem_optional_*`. |
 
 Параметры запуска и opt-in свойства — в [Gradle-файле платформы](../platforms/neoforge-26.2/build.gradle).
-Полный набор перед коммитом кода, команды и требования к CI — только в
+Полный набор перед коммитом кода, команды Windows и Linux — только в
 [порядке работы](DEVELOPMENT_WORKFLOW.ru.md#implementation-checks).
 Адресный тест помогает отладке, но не заменяет обязательную проверку среза.
 Текущие числа тестов здесь не дублируются.

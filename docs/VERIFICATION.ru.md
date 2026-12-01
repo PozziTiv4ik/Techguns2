@@ -1,7 +1,7 @@
 # Журнал проверок
 
 Это история отдельных прогонов, а не один отчёт с общими итогами.
-Актуальный проверенный source commit и ссылка CI находятся в
+Актуальный проверенный source commit и его прогоны находятся в
 [handoff](HANDOFF.ru.md). Для поиска раздела достаточно команды
 `rg -n '^## |^### ' docs/VERIFICATION.ru.md` из корня репозитория.
 Прямые ссылки на записи 2026-09-27: [Castle / Linux CI #73](#castle-ci-73),
@@ -5045,3 +5045,38 @@ source commit и одним push. Documentation-only checkpoint `[skip ci]`
 фиксирует этот CI и отправляется вторым push. Для него проверяются ссылки,
 согласованность и diff; игровые тесты для неизменённого кода не повторяются.
 Следующий срез — Pulse Rifle; полный FX/GPU-приёмка и весь порт остаются открытыми.
+
+<a id="local-checks-2026-12-01"></a>
+
+## Проверки только на ПК владельца — 2026-12-01
+
+Решение владельца: тесты больше не запускаются через GitHub Actions, все проверки
+Windows и Linux идут на его ПК. `.github/workflows/verify.yml` удалён (workflow на
+GitHub уже был отключён), добавлен `tools/linux.ps1`; код, ресурсы и Gradle-файлы
+мода не менялись — проверялось состояние PDW (`208b4b6`) с новыми docs и без workflow.
+
+Linux: WSL `Ubuntu-24.04`, Temurin 25.0.5.1 (apt Adoptium), Python 3.12.3,
+`tools/linux.ps1`, 2026-12-01 14:12–14:29 (Europe/Zurich), 1044 с:
+
+| Шаг | Результат | Время |
+|---|---|---|
+| `audit_legacy.py --check`, `generate_weapon_content.py --check`, `verify_resources.py` | успешно | 0 / 7 / 0 с |
+| `unittest discover -s tools/tests` | 459 тестов, OK | 385 с |
+| `./gradlew build` | успешно, 269 JUnit без failures/errors/skipped (`core:test` из build cache) | 13 с; первая сборка — 142 с |
+| `runOreWorldTestServer` | All 52 required tests passed | 402 с, ~2,5 ГБ |
+| `runChemistryTestServer` | All 17 required tests passed | 25 с, ~1,3 ГБ |
+| `runGridWorldTestServer` | All 6 required tests passed | 90 с, ~2,0 ГБ |
+| `runGridAlternateTestServer` | All 6 required tests passed | 122 с, ~2,0 ГБ |
+
+Пик процессов прогона — 2612 МБ, группы памяти с файловым кэшем — 3569 из 5120 МБ.
+Основной `runGameTestServer` (2427 тестов) в WSL не прошёл по памяти: при куче
+1,25 ГБ (по умолчанию для группы 5 ГБ) он завершился `OutOfMemoryError` около 34-й
+партии, но с кодом 0 и `BUILD SUCCESSFUL`; при 2,75 ГБ — `OutOfMemoryError` и код 1;
+при 3,75 ГБ — `OutOfMemoryError` на 36-й партии, процесс занял 4,8 ГБ и был остановлен.
+WSL ограничена 6 ГБ, поэтому основной сервер остаётся в наборе Windows (куча по
+умолчанию 4 ГБ), а `tools/linux.ps1` требует итоговую строку и отсутствие
+`OutOfMemoryError` у каждого сервера. Первая сборка для NeoForm 26.2 запускает
+декомпилятор с `-Xmx4g`; в группе 4 ГБ его убил OOM killer, поэтому группа — 5 ГБ.
+
+Windows в этот день не запускался: код не менялся, последний Windows-прогон — PDW
+2026-10-02.
